@@ -1,1 +1,1 @@
-# aep_agent_core
+# AWS based agent core platform
