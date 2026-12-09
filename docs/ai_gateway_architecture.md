@@ -1,3 +1,5 @@
+## Overview
+
 The architecture is directionally sound because it recognizes three things many AI platforms miss:
  - Centralized control plane across clouds.
  - Delegated user identity propagation instead of shared service accounts.
@@ -5,7 +7,7 @@ The architecture is directionally sound because it recognizes three things many 
 
 However, if this is intended to become an enterprise AI gateway serving hundreds of agents, MCP tools, multiple model providers, and regulated workloads, there are several critical gaps we must address before issuing an RFP.
 
-Executive Assessment
+## Executive Assessment
 
 Current architecture is effectively:
 
@@ -24,8 +26,9 @@ The current design scores strongly for domains such as Identity, Routing, Securi
 
 It currently looks more like an LLM gateway architecture, and not yet a true Agent Gateway and AI Operating Platform.
 
-Major Missing Architectural Components
-1. Agent Identity Layer (Critical)
+## Major Missing Architectural Components
+
+### 1. Agent Identity Layer (Critical)
 
 The current identity components such as Entra ID, OAuth/OIDC, User claims handle human identity but not agent identity.
 
@@ -63,14 +66,14 @@ not simply:
 
 Related concepts:
 
-Agentic IAM
-Workload identity federation
-SPIFFE/SPIRE
-OAuth Token Exchange (RFC 8693)
-Agent service principals
+ - Agentic IAM
+ - Workload identity federation
+ - SPIFFE/SPIRE
+ - OAuth Token Exchange (RFC 8693)
+ - Agent service principals
 
 
-2. Policy Decision Point / Policy Enforcement Point Separation
+### 2. Policy Decision Point / Policy Enforcement Point Separation
 
 Current design puts Auth, Policy, Routing, and Skills under TrueFoundry.
 
@@ -99,7 +102,7 @@ Rego
 AWS Cedar
 Verified Permissions
 
-3. AI Observability Fabric (Critical)
+### 3. AI Observability Fabric (Critical)
 
 This is critical for effective enterprise adoption.
 
@@ -134,7 +137,7 @@ User Question → Planner Agent → Search Agent → SAP MCP → Claude → Resp
 
 Single trace ID across entire workflow.
 
-4. Model Registry and Routing Intelligence
+### 4. Model Registry and Routing Intelligence
 
 Current architecture shows:
 
@@ -165,7 +168,7 @@ Relevant concepts:
  - Cost-aware routing
  - SLA-aware routing
 
-5. RAG and Knowledge Governance Layer
+### 5. RAG and Knowledge Governance Layer
 
 The current architecture doesn't include this.
 
@@ -190,7 +193,7 @@ ACL-aware retrieval
 
 A user should never retrieve information they can't normally access.
 
-6. Prompt Governance Layer
+### 6. Prompt Governance Layer
 
 Prisma AIRS is good mention here. However, we need to also include Prompt registry
 
@@ -206,7 +209,7 @@ Relevant concepts:
  - Prompt versioning
  - Evaluation pipelines
 
-7. AI FinOps Layer
+### 7. AI FinOps Layer
 
 This is super crtical for enterprise scale adoption to manage the cost.
 
@@ -234,7 +237,7 @@ Gateway should support:
  - Budget enforcement
  - Quota management
 
-8. Evaluation Framework (Critical)
+### 8. Evaluation Framework (Critical)
 
 The current architecture lacks model quality assurance.
 
@@ -251,7 +254,7 @@ Look for:
  - Promptfoo
  - OpenAI Evals
 
-9. Agent Lifecycle Management
+### 9. Agent Lifecycle Management
 
 Most organizations eventually need and end-to-end agent lifecycle:
  - Develop
@@ -268,7 +271,7 @@ An AI gateway should support:
 
 Otherwise the environment becomes agent sprawl.
 
-10. Secrets and Credential Vaulting
+### 10. Secrets and Credential Vaulting
 
 Current flow:
 
@@ -285,11 +288,11 @@ We must absolutely avoid:
 
 All tool access should occur through delegated identity or vault-issued ephemeral tokens.
 
-Recommended Future-State Reference Architecture
+## Recommended Future-State Reference Architecture
 
+![alt text](agentcore_platform_architecture.png)
 
-
-What Must Be Evaluated In The RFP
+## RFP Evaluation Approach
 
 Structure the vendor response across 12 domains.
 
@@ -308,7 +311,7 @@ Structure the vendor response across 12 domains.
  - Critical RFP Questions
  - Identity
 
-Key questions to ask:
+### Key questions to ask:
  - Support for OAuth2 Token Exchange (RFC 8693)?
  - End-user identity propagation?
  - Agent identity propagation?
@@ -317,7 +320,7 @@ Key questions to ask:
 
 Mandatory.
 
-Questions for MCP Support:
+### Questions for MCP Support:
  - Native MCP server support?
  - Dynamic MCP discovery?
  - MCP authorization?
@@ -326,7 +329,7 @@ Questions for MCP Support:
 
 Note: Many vendors claim MCP support but only proxy HTTP calls.
 
-Routing questions:
+### Routing questions:
  - Model routing by cost?
  - Routing by latency?
  - Routing by policy?
@@ -334,21 +337,21 @@ Routing questions:
  - Region residency controls?
 
 
-Governance questions:
+### Governance questions:
  - OPA support?
  - Cedar support?
  - Custom policy engine support?
  - Attribute-based access control?
  - Risk-based policy evaluation?
 
-Security questions:
+### Security questions:
  - Prompt injection prevention?
  - Data exfiltration detection?
  - Cross-agent isolation?
  - Jailbreak detection?
  - Real-time DLP?
 
-Observability questions:
+### Observability questions:
  - OpenTelemetry native?
  - Distributed traces?
  - Agent traces?
@@ -358,14 +361,14 @@ Observability questions:
 
 No gateway should be selected without OTel support.
 
-Compliance questions:
+### Compliance questions:
  - SOC2 Type II
  - ISO 27001
  - FedRAMP
  - GDPR
  - AI Act readiness
 
-Demosntrate Operational Scale
+### Demosntrate Operational Scale
 
 Ask vendors to demonstrate:
  - 1M+ prompts/day
@@ -375,11 +378,11 @@ Ask vendors to demonstrate:
  - RTO < 1 hour
  - RPO < 15 minutes
 
-Most Important Architectural Recommendation
+## Key Architectural Recommendation
 
-The single biggest improvement I'd make is to introduce an explicit Agent Governance Layer between applications and runtimes.
+Introduce an explicit Agent Governance Layer between applications and runtimes.
 
-Today the architecture looks like a secure LLM gateway.
+Modernize the current architecture that looks like a secure LLM gateway.
 
 Future enterprise architectures are becoming:
 
