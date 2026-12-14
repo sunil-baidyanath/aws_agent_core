@@ -391,3 +391,5 @@ Identity --> Agent Governance --> Policy --> Routing --> Agents --> Tools --> Mo
 The kep aspect of the architecture is to prove governance of agents, tools, identities, prompts, and models as first-class entities, not merely API routing to LLMs. 
 
 This distinction will determine whether the platform scales to hundreds of enterprise agents or becomes another model proxy that must be replaced in 18-24 months.
+
+![alt text](agentic_enterprise.drawio.png)
