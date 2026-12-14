@@ -1,0 +1,20 @@
+Day 1: Agent Architecture & Framework (2 Hours)
+Current Landscape & Architecture Convergence (30 min): Review existing implementations, ongoing initiatives, architectural gaps, and opportunities for alignment.
+Agentic Reference Architecture (45 min): Discuss architecture layers, frameworks, reusable building blocks (tools, skills, agents), integration patterns, and non-functional standards.
+AI Gateway & Enterprise Integration (45 min): Review AI Gateway capabilities, model access and routing, tool integration, security boundaries, interoperability, and architectural options.
+Day 2: Agent Governance & AgentOps (2 Hours)
+Agent Governance (60 min): Discuss security, identity, compliance, evaluation, auditability, lifecycle management, and policy enforcement.
+AgentOps (60 min): Review observability, performance, quality, reliability, token/resource consumption, cost management, and operational practices.
+Day 3: Capability Prioritization & Transitional Roadmap (2 Hours)
+Capability Assessment & Prioritization (60 min): Consolidate existing and required capabilities, assess current status, identify gaps and dependencies, and prioritize based on business value and implementation complexity.
+Transitional Architecture & Roadmap (60 min): Define incremental milestones, required capability mix, readiness criteria, key architectural decisions, and actionable next steps.
+Expected Outcomes
+Agreed architectural direction, including AI Gateway and enterprise integration approach.
+Prioritized capability backlog with current status, value, complexity, and dependencies.
+Incremental transition roadmap with milestones and capability readiness criteria.
+Documented decisions, open concerns, and follow-up actions.
+Follow-up Sessions
+We can schedule dedicated deep dives into the Agent Factory (agent development automation, registry, and marketplace), reusable implementation playbooks, and enterprise adoption and maturity framework.
+We look forward to collaborative discussions that bring together existing efforts and establish a shared pathway toward the enterprise vision.
+Best regards,
+Sunil
