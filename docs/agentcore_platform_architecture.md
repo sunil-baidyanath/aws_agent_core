@@ -1,4 +1,4 @@
-Day 1: Agentic Enterprise Reference Architecture
+# Agentic Enterprise Reference Architecture
 Architecture convergence, capability evolution, and key decisions
 
 Introduce AI Gateway, Security & Governance, and AgentOps as cross-cutting architecture capabilities.
@@ -11,85 +11,91 @@ Immediate: Standardize and integrate what exists.
 Near-term: Establish reusable enterprise capabilities.
 Mid-term: Industrialize and automate.
 Long-term: Enable adaptive, federated enterprise operations.
-1. Channel Layer
+
+## 1. Channel Layer
 
 Purpose: Provide consistent access to agents across enterprise channels.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Existing channel integration, authentication, session management, streaming
 Near-term	Standard channel APIs, unified identity context, feedback capture
 Mid-term	Omnichannel continuity, event-driven interactions, channel analytics
 Long-term	Context-aware, proactive and multimodal interactions
-Architecture guidance
-Principle: Channel-independent agent architecture.
-Approach: Decouple channel interfaces from agent execution.
-Decisions: Direct runtime access vs centralized API; shared vs channel-specific sessions.
-Artifacts: Channel integration pattern, API contracts, identity propagation design.
 
-AWS options: API Gateway, AppSync, Cognito, Amplify, EventBridge.
+### Architecture guidance
+**Principle**: Channel-independent agent architecture.
+**Approach**: Decouple channel interfaces from agent execution.
+**Decisions**: Direct runtime access vs centralized API; shared vs channel-specific sessions.
+**Artifacts**: Channel integration pattern, API contracts, identity propagation design.
+
+**AWS options:** API Gateway, AppSync, Cognito, Amplify, EventBridge.
 
 Reference: AWS's Fullstack AgentCore Solution Template (FAST) implements a React frontend, Cognito authentication, AgentCore Runtime, and API Gateway.
 
-Key concerns: Session continuity, authentication, streaming latency, authorization context.
+**Key concerns:** Session continuity, authentication, streaming latency, authorization context.
 
-Ask the client:
+### Questions:
 
-Which channels already consume agents?
-Is there a common entry point?
-How is user identity propagated to agents and tools?
-Are channels independently implementing agent integration?
-2. Agent Experience Layer
+1. Which channels already consume agents?
+2. Is there a common entry point?
+3. How is user identity propagated to agents and tools?
+4. Are channels independently implementing agent integration?
+
+## 2. Agent Experience Layer
 
 Purpose: Enable agent discovery, interaction, configuration, and consumption.
 
 This layer should represent the consumer and developer experience, not agent reasoning.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Existing agent interfaces, basic discovery, agent metadata
 Near-term	Unified catalog, agent onboarding, configuration, feedback
 Mid-term	Self-service marketplace, agent composition, usage analytics
 Long-term	Personalized agent discovery and intelligent agent recommendations
-Architecture guidance
-Principle: Discover and reuse before building.
-Approach: Federated agent implementations with centralized logical discovery.
-Decisions: Central registry vs federated registries; marketplace vs developer portal.
-Artifacts: Agent metadata schema, discovery API, marketplace capability model.
+
+### Architecture guidance
+**Principle**: Discover and reuse before building.
+**Approach**: Federated agent implementations with centralized logical discovery.
+**Decisions**: Central registry vs federated registries; marketplace vs developer portal.
+**Artifacts**: Agent metadata schema, discovery API, marketplace capability model.
 
 AWS options: Backstage on AWS, Amplify, API Gateway, DynamoDB, OpenSearch; AWS Agent Registry where appropriate.
 
 Example: A business team discovers an approved procurement agent, reviews its capabilities and permissions, and requests access.
 
-Key concerns: Duplicate agents, ownership, lifecycle status, discoverability, marketplace governance.
+**Key concerns:** Duplicate agents, ownership, lifecycle status, discoverability, marketplace governance.
 
-Ask the client:
+### Questions:
 
-What registries or catalogs already exist?
-Can teams discover agents built by other teams?
-What metadata is available?
-Who owns agent onboarding and lifecycle management?
-3. Agent Orchestration Layer
+1. What registries or catalogs already exist?
+2. Can teams discover agents built by other teams?
+3. What metadata is available?
+4. Who owns agent onboarding and lifecycle management?
+
+## 3. Agent Orchestration Layer
 
 Purpose: Manage agent execution, reasoning, collaboration, state, and workflow coordination.
 
 This should receive significant attention on Day 1.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Approved frameworks, AgentCore runtime patterns, execution controls
 Near-term	Standard orchestration patterns, memory, checkpoints, HITL
 Mid-term	Multi-agent coordination, durable workflows, cross-platform delegation
 Long-term	Dynamic orchestration, adaptive routing, federated agent collaboration
-Architecture guidance
 
-Principles
+### Architecture guidance
+
+**Principles**
 
 Framework flexibility with common execution contracts.
 Prefer deterministic workflows where possible.
 Separate orchestration logic from runtime infrastructure.
 
-Architecture decisions
+**Architecture decisions**
 
 Strands vs LangGraph vs other frameworks.
 AgentCore Runtime vs EKS/ECS.
@@ -97,7 +103,7 @@ AgentCore Harness vs custom agent loops.
 Agent orchestration vs business workflow orchestration.
 Centralized vs federated agent execution.
 
-Design artifacts
+**Design artifacts**
 
 Framework selection matrix
 Agent execution reference patterns
@@ -111,7 +117,7 @@ AgentCore supports multiple frameworks and models. Its managed Harness also offe
 
 Example: An incident-resolution agent uses Strands on AgentCore Runtime, with Step Functions managing durable approval and remediation steps.
 
-Key concerns
+**Key concerns**
 
 Framework proliferation
 Agent execution loops
@@ -121,28 +127,30 @@ Recovery and compensation
 Cross-agent authorization
 Runtime cost and scalability
 
-Ask the client:
+### Questions:
 
-Which frameworks and runtimes are already deployed?
-Are orchestration patterns standardized?
-How are long-running agents handled?
-What is the strategy for memory and checkpoints?
-Which workloads genuinely require multi-agent orchestration?
-4. Skills Layer
+1. Which frameworks and runtimes are already deployed?
+2. Are orchestration patterns standardized?
+3. How are long-running agents handled?
+4. What is the strategy for memory and checkpoints?
+5. Which workloads genuinely require multi-agent orchestration?
+
+## 4. Skills Layer
 
 Purpose: Package reusable domain knowledge, procedures, and agent capabilities.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Skill definition, packaging conventions, existing skill inventory
 Near-term	Skill templates, versioning, dependency management, shared library
 Mid-term	Automated discovery, testing, certification, composition
 Long-term	Context-driven skill selection and continuous optimization
-Architecture guidance
-Principle: Skills should be portable, composable, versioned, and independently testable.
-Approach: Standard skill packages with explicit metadata and dependencies.
-Decisions: Instruction-based vs executable skills; framework-specific vs framework-neutral packaging.
-Artifacts: Skill specification, package template, dependency schema, validation checklist.
+
+### Architecture guidance
+**Principle**: Skills should be portable, composable, versioned, and independently testable.
+**Approach**: Standard skill packages with explicit metadata and dependencies.
+**Decisions**: Instruction-based vs executable skills; framework-specific vs framework-neutral packaging.
+**Artifacts**: Skill specification, package template, dependency schema, validation checklist.
 
 AWS options: S3, CodeCommit alternatives such as GitHub, CodeArtifact, AgentCore Harness skill integrations.
 
@@ -150,37 +158,39 @@ AgentCore Harness supports attaching skills from Git, S3, and curated catalogs.
 
 Example: An incident-diagnosis skill packages investigation instructions, telemetry tool references, expected outputs, and evaluation cases.
 
-Key concerns: Skill trust, executable code, version compatibility, prompt injection, duplicated functionality.
+**Key concerns:** Skill trust, executable code, version compatibility, prompt injection, duplicated functionality.
 
-Ask the client:
+### Questions:
 
-What constitutes a skill today?
-Are teams using a common skill specification?
-Can skills be reused across frameworks?
-How are skills versioned, tested, and approved?
-Where should the boundary between a skill and a tool sit?
-5. Knowledgebase / Tools Layer
+1. What constitutes a skill today?
+2. Are teams using a common skill specification?
+3. Can skills be reused across frameworks?
+4. How are skills versioned, tested, and approved?
+5. Where should the boundary between a skill and a tool sit?
+
+## 5. Knowledgebase / Tools Layer
 
 Purpose: Provide governed access to enterprise knowledge, data, APIs, and executable functions.
 
 This layer is especially important because it connects the agent ecosystem to actual business capabilities.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Existing tool inventory, API contracts, MCP integration, RAG patterns
 Near-term	AgentCore Gateway, tool discovery, authorization, reusable connectors
 Mid-term	Federated tool catalogs, semantic discovery, standardized knowledge access
 Long-term	Policy-aware dynamic tool selection and optimized knowledge retrieval
-Architecture guidance
 
-Principles
+### Architecture guidance
+
+**Principles**
 
 Reuse existing enterprise APIs.
 Standardize tool contracts.
 Enforce authorization at execution.
 Keep enterprise data within appropriate ownership boundaries.
 
-Decisions
+**Decisions**
 
 Direct tools vs AgentCore Gateway.
 MCP vs existing REST/API integration.
@@ -188,7 +198,7 @@ Centralized vs federated tool gateways.
 Shared knowledge stores vs domain-specific RAG.
 Agent memory vs enterprise knowledge.
 
-Artifacts
+**Artifacts**
 
 Tool contract specification
 MCP integration patterns
@@ -200,7 +210,7 @@ AWS options: AgentCore Gateway, AgentCore Identity, AgentCore Policy, Lambda, AP
 
 Validated AWS implementation: AWS demonstrates a multi-account pattern in which business units retain their data and MCP services while a central AgentCore Gateway provides unified tool discovery and invocation.
 
-Key concerns
+**Key concerns**
 
 Tool permission escalation
 Data leakage
@@ -210,29 +220,31 @@ Tool versioning
 Retrieval quality
 Knowledge freshness
 
-Ask the client:
+### Questions:
 
-How many tools and MCP servers already exist?
-Are existing APIs being duplicated as agent tools?
-Is AgentCore Gateway already implemented?
-How is tool authorization enforced?
-How is knowledge access restricted by user permissions?
-Are tool catalogs centralized or domain-owned?
-6. Enterprise Systems Layer
+1. How many tools and MCP servers already exist?
+2. re existing APIs being duplicated as agent tools?
+3. Is AgentCore Gateway already implemented?
+4. How is tool authorization enforced?
+5. How is knowledge access restricted by user permissions?
+6. Are tool catalogs centralized or domain-owned?
+
+## 6. Enterprise Systems Layer
 
 Purpose: Connect agents to enterprise applications, data platforms, workflows, and operational systems.
 
-Capability evolution
+### Capability evolution
 Horizon	Required capabilities
 Immediate	Existing integration inventory, approved connectivity patterns
 Near-term	Standard connectors, delegated identity, secure cross-account access
 Mid-term	Event-driven integration, cross-cloud interoperability, shared integration services
 Long-term	Agent-enabled enterprise workflows and cross-domain automation
-Architecture guidance
-Principle: Agents consume governed enterprise capabilities rather than bypassing established integration controls.
-Approach: API-first, event-driven where appropriate, federated integration.
-Decisions: Direct integration vs enterprise integration platform; synchronous vs asynchronous; delegated vs service identity.
-Artifacts: Enterprise integration architecture, system access matrix, identity delegation design.
+
+### Architecture guidance
+**Principle**: Agents consume governed enterprise capabilities rather than bypassing established integration controls.
+**Approach**: API-first, event-driven where appropriate, federated integration.
+**Decisions**: Direct integration vs enterprise integration platform; synchronous vs asynchronous; delegated vs service identity.
+**Artifacts**: Enterprise integration architecture, system access matrix, identity delegation design.
 
 AWS options: API Gateway, EventBridge, Step Functions, Lambda, PrivateLink, Transit Gateway.
 
@@ -240,16 +252,17 @@ Example: A procurement agent reads supplier information from SAP, retrieves cont
 
 AWS documents hub-and-spoke architectures for multi-account generative AI environments using Transit Gateway and PrivateLink.
 
-Key concerns: System-of-record integrity, transaction boundaries, auditability, cross-cloud networking, data residency.
+**Key concerns:** System-of-record integrity, transaction boundaries, auditability, cross-cloud networking, data residency.
 
-Ask the client:
+### Questions:
 
-Which enterprise systems are already agent-enabled?
-What existing integration investments should be reused?
-How are agent actions attributed to users?
-Which transactions require human approval?
-How are Azure-hosted agents and services integrated?
-7. Cross-Cutting Architecture: AI Gateway
+1. Which enterprise systems are already agent-enabled?
+2. What existing integration investments should be reused?
+3. How are agent actions attributed to users?
+4. Which transactions require human approval?
+5. How are Azure-hosted agents and services integrated?
+
+## 7. Cross-Cutting Architecture: AI Gateway
 
 I would treat this as a separate, high-priority architecture discussion rather than another vertical layer.
 
@@ -265,19 +278,21 @@ Technology	LiteLLM, custom gateway, Bedrock capabilities	AgentCore Gateway
 
 AWS has published a multi-provider Generative AI Gateway reference architecture using LiteLLM alongside Bedrock and SageMaker AI.
 
-AI Gateway capability evolution
+### AI Gateway capability evolution
 Horizon	Capabilities
 Immediate	Model inventory, unified access, authentication, usage logging
 Near-term	Routing policies, quotas, token accounting, guardrails
 Mid-term	Multi-provider routing, failover, chargeback, model evaluation
 Long-term	Quality/cost-aware adaptive routing and automated optimization
-Key architectural decisions
+
+### Key architectural decisions
 Single enterprise gateway or federated gateways?
 Bedrock-native access vs LiteLLM-based abstraction?
 Mandatory gateway for all model calls?
 How will Azure and other providers be integrated?
 Where will policy enforcement occur?
 How will model fallback affect quality, compliance, and data residency?
+
 Key design artifacts
 AI Gateway reference architecture
 Model/provider routing policy
@@ -285,7 +300,8 @@ Authentication and authorization flow
 Model catalog and approval model
 Token/cost attribution schema
 Resilience and failover design
-Ask the client
+
+### Questions:
 Is an AI Gateway already operational?
 Which providers and models are supported?
 Are applications bypassing the gateway?
@@ -297,7 +313,7 @@ Recommendation: Prioritize consistent model access, policy enforcement, and usag
 
 AWS's published LLM gateway resilience patterns provide practical implementations for throttling, failover, and multi-model routing.
 
-8. Cross-Cutting: Governance, Security & AgentOps
+## 8. Cross-Cutting: Governance, Security & AgentOps
 
 These capabilities should be introduced from the immediate transition state.
 
@@ -314,14 +330,15 @@ AWS options: AgentCore Identity, Policy, Evaluations, Observability, CloudWatch,
 
 AWS documents AgentCore observability with CloudWatch and AWS Distro for OpenTelemetry, including instrumentation for agents hosted outside AgentCore.
 
-Ask the client
+### Questions:
 Can an agent execution be traced across model calls, skills, tools, and enterprise systems?
 Who approves production deployment?
 Are evaluation thresholds standardized?
 Can agents be stopped or rolled back?
 Is cost visible per agent, execution, and business unit?
 Are governance controls enforced consistently across AWS and Azure?
-9. Suggested Capability Priorities
+
+## 9. Suggested Capability Priorities
 
 These are initial hypotheses, not assessments of the client's actual maturity.
 
@@ -345,7 +362,7 @@ Dynamic model routing	3	5	P2
 
 Priority must ultimately reflect current implementation status, dependencies, and business demand.
 
-10. Recommended Day 1 Discussion Flow: 120 Minutes
+## 10. Recommended Day 1 Discussion Flow: 120 Minutes
 
 Given the time constraint, I would not review all six layers with equal depth.
 
